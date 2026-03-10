@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>四川路桥 · 金西高速TJ9标段 · 2026社会招聘</title>
+    <!-- 字体与图标库 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f5faf8;
+            color: #1d3b35;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        /* 同色系装饰图片 - 山水SVG */
+        .hero-picture {
+            width: 100%;
+            height: 280px;
+            border-radius: 0 0 60px 60px;
+            background: linear-gradient(145deg, #c8e6de, #9fd0c1);
+            position: relative;
+            overflow: hidden;
+            margin-bottom: -80px;
+            box-shadow: 0 15px 30px -15px #26665a;
+        }
+        .hero-picture svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 16px;
+            background-color: #ecfaf4;
+            color: #136157;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            border: 1px solid #b1dfd2;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 2px 6px rgba(0,60,40,0.05);
+        }
+        .badge i {
+            margin-right: 6px;
+            color: #1f8a78;
+        }
+        .badge-orange {
+            background: #fff2e0;
+            color: #8e4f1c;
+            border-color: #f8c9a0;
+        }
+        .pill-icon {
+            width: 46px;
+            height: 46px;
+            background: #1b7468;
+            border-radius: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 16px -6px #1b746870;
+        }
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            font-size: 2.2rem;
+            margin: 2rem 0 1.5rem;
+            border-left: 12px solid #1b8c7a;
+            padding-left: 28px;
+            color: #14423b;
+            background: linear-gradient(to right, #eafff7, transparent);
+            padding: 16px 0 16px 28px;
+            border-radius: 0 60px 60px 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            margin-top: -50px;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            border-radius: 60px;
+            padding: 40px 48px;
+            box-shadow: 0 30px 40px -20px #215e51;
+            border: 1px solid #e0f2ea;
+        }
+        .hero-title {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #0f4038;
+        }
+        .hero-sub {
+            font-size: 1.4rem;
+            color: #256f62;
+            font-weight: 400;
+            margin-top: 0.8rem;
+        }
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 28px;
+            margin: 60px 0;
+        }
+        .stat-item {
+            background: white;
+            border-radius: 40px;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 15px 30px -20px #1e6255;
+            border: 1px solid #cae9df;
+            transition: transform 0.2s;
+        }
+        .stat-item:hover {
+            transform: translateY(-6px);
+            border-color: #7dc6b6;
+        }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #127a68;
+        }
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #179f88;
+            margin-bottom: 16px;
+        }
+        /* 岗位卡片网格 */
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            margin: 50px 0;
+        }
+        @media (max-width: 900px) {
+            .job-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .job-card {
+            background: white;
+            border-radius: 42px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #daf0e8;
+            box-shadow: 0 20px 35px -20px #266e60;
+            transition: all 0.25s;
+        }
+        .job-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 45px -20px #1d6b5d;
+            border-color: #73c7b5;
+        }
+        .job-title {
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #124a40;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #d0ece2;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .job-count {
+            background: #1b8170;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .section-sub {
+            font-weight: 600;
+            color: #187b69;
+            margin: 24px 0 14px 0;
+            font-size: 1.3rem;
+            border-left: 6px solid #99d6c9;
+            padding-left: 18px;
+        }
+        .duty-list, .req-list {
+            list-style: none;
+            margin-bottom: 8px;
+        }
+        .duty-list li, .req-list li {
+            margin-bottom: 10px;
+            font-size: 0.98rem;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .duty-list li i {
+            color: #187b69;
+            font-size: 1rem;
+            margin-top: 3px;
+            min-width: 20px;
+        }
+        .req-list li i {
+            color: #bf6f1a;
+        }
+        .scroll-box {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #98cfc1 #ebf9f2;
+        }
+        .scroll-box::-webkit-scrollbar {
+            width: 6px;
+        }
+        .scroll-box::-webkit-scrollbar-track {
+            background: #ebf9f2;
+            border-radius: 20px;
+        }
+        .scroll-box::-webkit-scrollbar-thumb {
+            background: #6eb9a8;
+            border-radius: 20px;
+        }
+        .two-col-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            background: #ecf9f3;
+            border-radius: 56px;
+            padding: 40px 44px;
+            border: 1px solid #b7e2d6;
+            margin: 50px 0;
+        }
+        .dot-list {
+            list-style: none;
+        }
+        .dot-list li {
+            margin-bottom: 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 1.05rem;
+        }
+        .dot-list li i {
+            color: #1e8977;
+            font-size: 1.3rem;
+        }
+        .footer-note {
+            background: #16443b;
+            color: #f0fcf7;
+            border-radius: 60px 60px 0 0;
+            padding: 50px 32px 40px;
+            margin-top: 80px;
+            text-align: center;
+            font-size: 1rem;
+            border-top: 6px solid #50b6a3;
+        }
+        .inline-tag {
+            background-color: #e1f7ef;
+            padding: 4px 14px;
+            border-radius: 40px;
+            color: #1d604f;
+            font-weight: 500;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin: 4px 6px 4px 0;
+        }
+        hr.divider {
+            border: none;
+            height: 3px;
+            background: linear-gradient(90deg, #a6d9ce, #ffffff, #a6d9ce);
+            margin: 40px 0;
+        }
+        .contact-card {
+            background: linear-gradient(135deg, #f0fcf5, #d7f3e9);
+            border: 2px solid #429985;
+            border-radius: 80px;
+            padding: 40px 40px;
+            margin: 50px 0 30px;
+            text-align: center;
+            box-shadow: 0 25px 35px -20px #1e6d5e;
+        }
+        .contact-card p {
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: #164e43;
+        }
+        .contact-card i {
+            color: #1b8f7a;
+            margin-right: 10px;
+        }
+        /* 嵌套列表样式 */
+        .duty-list ul {
+            margin-top: 6px;
+            margin-left: 32px;
+            list-style: circle;
+            color: #2d5a4f;
+        }
+        .duty-list ul li {
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- 同色系图片头图：凉山山水SVG -->
+<div class="hero-picture">
+    <svg viewBox="0 0 1200 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#6cc5b2;stop-opacity:0.8" />
+                <stop offset="100%" style="stop-color:#359883;stop-opacity:0.8" />
+            </linearGradient>
+            <pattern id="mountainPattern" patternUnits="userSpaceOnUse" width="1200" height="280">
+                <path d="M0 250 L150 120 L300 200 L450 80 L600 170 L750 60 L900 140 L1050 30 L1200 100 L1200 280 L0 280 Z" fill="#276b5e" opacity="0.4"/>
+                <path d="M0 230 L120 100 L280 180 L430 60 L580 150 L730 40 L880 120 L1030 20 L1180 90 L1200 110 L1200 280 L0 280 Z" fill="#318d78" opacity="0.6"/>
+                <circle cx="200" cy="100" r="8" fill="#F9E076" opacity="0.7"/>
+                <circle cx="800" cy="70" r="10" fill="#F9E076" opacity="0.6"/>
+            </pattern>
+        </defs>
+        <rect width="1200" height="280" fill="url(#grad1)" />
+        <rect width="1200" height="280" fill="url(#mountainPattern)" />
+        <path d="M0 230 Q200 190 350 220 T600 190 T900 210 T1200 180 L1200 280 L0 280 Z" fill="#d0ecd9" opacity="0.3" />
+    </svg>
+</div>
+
+<div class="container">
+    <!-- 标题区域（叠加在图片下方） -->
+    <div class="hero-content">
+        <h1 class="hero-title">四川公路桥梁建设集团 金西高速项目TJ9标段</h1>
+        <div class="hero-sub">2026 社会招聘 · 长期稳定平台 · 山水间的职业家园</div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap; margin: 30px 0 0;">
+            <span class="badge"><i class="far fa-calendar-alt"></i>合同工期6年</span>
+            <span class="badge"><i class="fas fa-train"></i>成都动车2.5h</span>
+            <span class="badge"><i class="fas fa-car"></i>自驾4h直达</span>
+            <span class="badge"><i class="fas fa-leaf"></i>海拔1500m · 天然氧吧</span>
+            <span class="badge"><i class="fas fa-temperature-low"></i>年均10.6~19.2℃</span>
+        </div>
+        <p style="font-size: 1.2rem; max-width: 800px; background: #ecf9f3; padding: 20px 30px; border-radius: 60px; margin-top: 30px; border:1px solid #a6d9ce;">
+            <i class="fas fa-quote-left" style="color: #1f8a78; margin-right: 10px;"></i> 
+            项目位于凉山越西县大瑞镇，文昌故里、螺髻山环绕，冬季温暖夏凉爽，工作与生活完美平衡。
+        </p>
+    </div>
+
+    <!-- 公司简介+亮点网格 -->
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center; margin: 60px 0 40px;">
+        <div style="flex: 2; min-width: 280px;">
+            <h2 style="margin-top:0;">🏗️ 实力路桥 · 隧道尖兵</h2>
+            <p style="font-size: 1.15rem; margin-bottom: 20px;">四川公路桥梁建设集团有限公司公路隧道分公司，前身省交通厅公路局第三工程处，参建川藏、成渝高速、成昆辅助公路。山岭隧道施工全国前列，获詹天佑奖、国家优质工程奖、天府杯金奖，拥有百余项专利及“交通运输部自动化作业研发中心”资质。</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                <span class="inline-tag"><i class="fas fa-trophy"></i> 詹天佑奖</span>
+                <span class="inline-tag"><i class="fas fa-award"></i> 国家优质工程</span>
+                <span class="inline-tag"><i class="fas fa-flask"></i> 百余项专利</span>
+                <span class="inline-tag"><i class="fas fa-mountain"></i> 山岭隧道标杆</span>
+            </div>
+        </div>
+        <div style="flex: 1; background: #dcf2eb; border-radius: 70px; padding: 40px 30px; text-align: center;">
+            <i class="fas fa-clock" style="font-size: 3.2rem; color: #1d7766;"></i>
+            <div style="font-size: 2.5rem; font-weight: 700; color: #195e51;">6年</div>
+            <div style="font-size: 1.2rem;">稳定工期 · 长期发展</div>
+        </div>
+    </div>
+
+    <!-- 自然与文化亮点卡片 -->
+    <div class="highlight-grid">
+        <div class="stat-item"><i class="fas fa-umbrella-beach feature-icon"></i><div class="stat-number">文昌故里</div><div>陶家营石龙山 · 螺髻山 · 越西溪谷</div></div>
+        <div class="stat-item"><i class="fas fa-wind feature-icon"></i><div class="stat-number">995.5 mm</div><div>年均降水量 · 湿润清新</div></div>
+        <div class="stat-item"><i class="fas fa-tree feature-icon"></i><div class="stat-number">彝族文化</div><div>风情体验 · 传统与自然融合</div></div>
+        <div class="stat-item"><i class="fas fa-home feature-icon"></i><div class="stat-number">职工家园</div><div>家属度假优选 · 工作生活和谐</div></div>
+    </div>
+
+    <!-- 基本条件 + 禁止情形 (两列布局) -->
+    <div class="two-col-list">
+        <div>
+            <h3 style="display: flex; gap: 8px; margin-bottom: 24px; color: #1b6f60;"><i class="fas fa-check-circle" style="color: #249f89;"></i> 应聘基本条件</h3>
+            <ul class="dot-list">
+                <li><i class="fas fa-chevron-right"></i> 遵纪守法、品行端正、无不良记录</li>
+                <li><i class="fas fa-chevron-right"></i> 吃苦耐劳，事业心强，团队合作</li>
+                <li><i class="fas fa-chevron-right"></i> 认同公司文化，自愿遵守规章制度</li>
+                <li><i class="fas fa-chevron-right"></i> 身心健康，能胜任岗位工作</li>
+                <li><i class="fas fa-chevron-right"></i> 符合岗位要求的资格、职称、技能证书</li>
+            </ul>
+        </div>
+        <div>
+            <h3 style="display: flex; gap: 8px; margin-bottom: 24px; color: #b45f1a;"><i class="fas fa-exclamation-triangle" style="color: #d9822b;"></i> 不得应聘情形</h3>
+            <div style="max-height: 320px; overflow-y: auto; padding-right: 12px;">
+                <ul class="dot-list">
+                    <li><i class="fas fa-times-circle"></i> 受过刑事处罚</li>
+                    <li><i class="fas fa-times-circle"></i> 被开除公职/党籍</li>
+                    <li><i class="fas fa-times-circle"></i> 正接受司法/纪委立案调查</li>
+                    <li><i class="fas fa-times-circle"></i> 诫勉/处分影响期未满</li>
+                    <li><i class="fas fa-times-circle"></i> 失信被执行人</li>
+                    <li><i class="fas fa-times-circle"></i> 现役军人/定向培养未满服务期</li>
+                    <li><i class="fas fa-times-circle"></i> 吸毒史</li>
+                    <li><i class="fas fa-times-circle"></i> 结业/肄业，学籍状态异常</li>
+                    <li><i class="fas fa-times-circle"></i> 与应聘部门员工有夫妻/直系/三代旁系/近姻亲关系</li>
+                    <li><i class="fas fa-times-circle"></i> 法律规定的其他情形</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 招聘岗位专区（完整信息） -->
+    <h2>📋 专项招聘岗位 · 金西高速TJ9标段</h2>
+    <div class="job-grid">
+        <!-- 岗位1: 安全内业人员（完整职责14条，资格3条） -->
+        <div class="job-card">
+            <div class="job-title">安全内业人员 <span class="job-count">1人</span></div>
+            <div class="section-sub"><i class="fas fa-id-card"></i> 任职资格</div>
+            <ul class="req-list">
+                <li><i class="fas fa-certificate"></i> 持交安C证；</li>
+                <li><i class="fas fa-briefcase"></i> 熟悉公路工程安全、环保及职业健康内业相关工作，具有公路工程项目管理经验；</li>
+                <li><i class="fas fa-graduation-cap"></i> 大专及以上学历，安全工程方向专业优先。</li>
+            </ul>
+            <div class="section-sub"><i class="fas fa-tasks"></i> 岗位职责（14项）</div>
+            <ul class="duty-list scroll-box">
+                <li><i class="fas fa-angle-right"></i> 认真贯彻落实国家有关安全生产法律法规和公司相关安全生产规章制度。</li>
+                <li><i class="fas fa-angle-right"></i> 对本岗位安全生产工作负责。</li>
+                <li><i class="fas fa-angle-right"></i> 参与拟订安全生产规章制度、安全操作规程，并督促落实。</li>
+                <li><i class="fas fa-angle-right"></i> 根据项目实际情况，编制年度安全生产工作计划，严格落实相关工作。</li>
+                <li><i class="fas fa-angle-right"></i> 落实项目安全生产教育和培训，如实记录安全生产教育和培训情况，建立安全教育培训档案。</li>
+                <li><i class="fas fa-angle-right"></i> 落实安全生产风险分级管控与隐患排查双重预防机制，参与项目安全风险辨识，根据安全风险类别和等级建立项目安全风险数据库、重大风险数据库，绘制项目“红橙黄蓝”四色安全风险空间分布图。</li>
+                <li><i class="fas fa-angle-right"></i> 负责对施工现场安全监督，督促落实安全风险控制措施，及时制止和纠正违章指挥、违章作业、违反劳动纪律的行为。</li>
+                <li><i class="fas fa-angle-right"></i> 检查（每日巡查）施工现场安全生产状况，排查事故隐患或危险因素，监督落实事故隐患治理措施，做好相关记录。</li>
+                <li><i class="fas fa-angle-right"></i> 落实有关安全生产工作部署，执行有关决定。</li>
+                <li><i class="fas fa-angle-right"></i> 督促落实安全技术交底。</li>
+                <li><i class="fas fa-angle-right"></i> 参加项目消防安全检查，消除火灾隐患，开展消防培训、演练，如实记录消防检查、培训等情况。</li>
+                <li><i class="fas fa-angle-right"></i> 拟订项目部应急预案和现场处置方案，参与项目应急救援演练，如实记录应急演练情况。</li>
+                <li><i class="fas fa-angle-right"></i> 按要求及时收集、统计、报告安全生产相关信息、资料。</li>
+                <li><i class="fas fa-angle-right"></i> 及时、如实向项目主要负责人、安全负责人汇报施工现场安全生产情况（含突发事故、事件情况），参与事故救援，依法配合事故调查处理。</li>
+            </ul>
+        </div>
+
+        <!-- 岗位2: 机材内业人员 -->
+        <div class="job-card">
+            <div class="job-title">机材内业人员 <span class="job-count">1人</span></div>
+            <div class="section-sub"><i class="fas fa-id-card"></i> 任职资格</div>
+            <ul class="req-list">
+                <li><i class="fas fa-check"></i> 需熟悉物资收发存工作，PCWP物资业务内业工作，具备初级职称优先。</li>
+            </ul>
+            <div class="section-sub"><i class="fas fa-tasks"></i> 岗位职责</div>
+            <ul class="duty-list">
+                <li><i class="fas fa-angle-right"></i> 认真学习、贯彻落实上级有关物资设备采购的相关制度和规定，具有良好的业务能力和职业道德，廉洁奉公，恪尽职守，敬业爱岗。</li>
+                <li><i class="fas fa-angle-right"></i> 充分调查和收集市场信息，把握市场动态，分类建立合格供应商名录。</li>
+                <li><i class="fas fa-angle-right"></i> 根据《物资设备采购计划表》，本着“货比三家，优质优价”的原则，独立自主地与有良好合作记录或诚实信用、有良好履约能力的供应商进行谈判，并将相关原始资料及合同草案报机材科长。</li>
+                <li><i class="fas fa-angle-right"></i> 严格按照合同审批意见与供应商签订合同，并对履约的全过程进行协调和监督。</li>
+                <li><i class="fas fa-angle-right"></i> 完成领导临时交办的工作。</li>
+            </ul>
+        </div>
+
+        <!-- 岗位3: 工程内业人员 -->
+        <div class="job-card">
+            <div class="job-title">工程内业人员 <span class="job-count">1人</span></div>
+            <div class="section-sub"><i class="fas fa-id-card"></i> 任职资格</div>
+            <ul class="req-list">
+                <li><i class="fas fa-graduation-cap"></i> 工程管理、档案管理或相关专业大专及以上学历。</li>
+                <li><i class="fas fa-briefcase"></i> 熟悉质量监控流程及档案管理规范，具有1年以上相关工作经验。</li>
+                <li><i class="fas fa-people-arrows"></i> 具备良好的沟通能力和责任心。</li>
+            </ul>
+            <div class="section-sub"><i class="fas fa-tasks"></i> 岗位职责</div>
+            <ul class="duty-list">
+                <li><i class="fas fa-angle-right"></i> 负责项目资料整理及归档，确保资料完整性和准确性。</li>
+                <li><i class="fas fa-angle-right"></i> 对施工现场质量进行实时监督，记录质量问题并提出整改措施。</li>
+                <li><i class="fas fa-angle-right"></i> 协助编制质量报告及施工总结。</li>
+            </ul>
+        </div>
+
+        <!-- 岗位4: 合同内业人员（10项职责完整） -->
+        <div class="job-card">
+            <div class="job-title">合同内业人员 <span class="job-count">1人</span></div>
+            <div class="section-sub"><i class="fas fa-id-card"></i> 任职资格</div>
+            <ul class="req-list">
+                <li><i class="fas fa-clock"></i> 工作2年及以上，熟悉蜀道集采平台招采流程并熟练操作；</li>
+                <li><i class="fas fa-file-signature"></i> 熟悉公司规章制度，结算管理要求，了解施工工艺。</li>
+            </ul>
+            <div class="section-sub"><i class="fas fa-tasks"></i> 岗位职责（10项）</div>
+            <ul class="duty-list scroll-box">
+                <li><i class="fas fa-angle-right"></i> 在项目经理的领导下，负责计量、验收计价、变更、成本核算及控制等工作。</li>
+                <li><i class="fas fa-angle-right"></i> 根据合同文本、业主及上级要求，配合工程科编制施工计划、进度工作，并负责编制分部工程的年、季、月度资金需求量计划、人员设备计划、分包计划以及材料进场计划。</li>
+                <li><i class="fas fa-angle-right"></i> 依据公司和项目指挥部确定的责任目标成本、设计资料、现场调查资料编制项目工程责任目标成本分解计划，制定分项工程或工序的成本单价或工、料、机消耗计划。</li>
+                <li><i class="fas fa-angle-right"></i> 负责项目分部施工劳务协议管理、设备租赁、材料采购等合同管理，具体把关合同范围、权限、合同风险、合同签订程序及合同合法合规等方面的审查。</li>
+                <li><i class="fas fa-angle-right"></i> 负责项目分部工程的计量与支付资料编制、整理、签认及计量支付台账的建立工作，掌握工程建设进度、审核各项工程款的拨付情况。</li>
+                <li><i class="fas fa-angle-right"></i> 及时协助各部门对材料供应、设备租赁、协作队伍及班组已完工作进行结算，建立管理台账，并按合同协议内计划任务完成情况实施兑现、奖罚。</li>
+                <li><i class="fas fa-angle-right"></i> 及时提供工程项目的核算资料并实施好责任成本计划，协助财务部门完成成本核算，定期召开经济活动分析会，提高项目经营管理水平，健全经济责任制度。</li>
+                <li><i class="fas fa-angle-right"></i> 跟踪掌握农民工工资发放情况及协作队伍人员增减动态，及时将发现的问题上报项目分部领导。</li>
+                <li><i class="fas fa-angle-right"></i> 参与施工图纸会审，审核工程变更、现场签证及洽商价款等工作，负责编报相关工程报表，参与工程综合统计及工程竣工验收工作。</li>
+                <li><i class="fas fa-angle-right"></i> 负责完成项目领导交办的其他事务。</li>
+            </ul>
+        </div>
+
+        <!-- 岗位5: 综合办内业人员（完整职责） -->
+        <div class="job-card">
+            <div class="job-title">综合办内业人员 <span class="job-count">1人</span></div>
+            <div class="section-sub"><i class="fas fa-id-card"></i> 任职资格</div>
+            <ul class="req-list">
+                <li><i class="fas fa-briefcase"></i> 有1年以上相关工作经验；</li>
+                <li><i class="fas fa-graduation-cap"></i> 行政管理、新闻宣传或相关大专及以上学历者优先；</li>
+                <li><i class="fas fa-people-arrows"></i> 具备良好的沟通能力和责任心；</li>
+                <li><i class="fas fa-id-card"></i> 有劳务员证书者优先。</li>
+            </ul>
+            <div class="section-sub"><i class="fas fa-tasks"></i> 岗位职责</div>
+            <ul class="duty-list scroll-box">
+                <li><i class="fas fa-angle-right"></i> 负责项目文件、资料的收发管理工作：
+                <li>1.负责外来文件、函电等的接收、登记、呈递、整理、归档及保密工作；</li>
+                <li>2.负责项目文件的发放、整理、归档；</li>
+                <li>3.负责受控文件的编号及对号发放，做好发放的签收工作，对受控文件归档保存；</li>
+                <li>4.负责文件更改、换版、作废、归档、借阅的登记及通知。</li>
+                <li><i class="fas fa-angle-right"></i> 负责项目会议的记录工作，整理会议纪要，及时传达会议精神。</li>
+                <li><i class="fas fa-angle-right"></i> 负责综合办公室的日常接待工作。</li>
+                <li><i class="fas fa-angle-right"></i> 负责会议室、办公室、招待所的管理及日常清理工作。</li>
+                <li><i class="fas fa-angle-right"></i> 负责工作来电的接听，并做好记录及时转达相关人员。</li>
+                <li><i class="fas fa-angle-right"></i> 协助做好分部自用设备的采购和管理、信息化建设和办公自动化工作。</li>
+                <li><i class="fas fa-angle-right"></i> 做好领导交办的其他工作。</li>
+            </ul>
+        </div>
+
+        <!-- 岗位6: 专职安全员（数名，完整资格与职责） -->
+        <div class="job-card">
+            <div class="job-title">专职安全员 <span class="job-count">数名</span></div>
+            <div class="section-sub"><i class="fas fa-id-card"></i> 任职资格</div>
+            <ul class="req-list scroll-box" style="max-height: 230px;">
+                <li><i class="fas fa-graduation-cap"></i> 学历要求：全日制大专及以上学历。</li>
+                <li><i class="fas fa-calendar-alt"></i> 年龄要求：20~45岁。</li>
+                <li><i class="fas fa-briefcase"></i> 工作经验：具有公路水运行业安全管理工作经验2年以上，具有隧道、桥梁现场安全管理经验者优先。</li>
+                <li><i class="fas fa-certificate"></i> 持证要求：持有公路水运行业交安C证。</li>
+                <li><i class="fas fa-heart"></i> 其他要求：热爱工作、团结同事、积极沟通、工作务实、无犯罪记录证明、心理健康、无身体残疾等。</li>
+            </ul>
+            <div class="section-sub"><i class="fas fa-tasks"></i> 岗位职责</div>
+            <ul class="duty-list scroll-box">
+                <li><i class="fas fa-angle-right"></i> 认真贯彻落实国家有关安全生产法律法规和公司相关安全生产规章制度。</li>
+                <li><i class="fas fa-angle-right"></i> 对本岗位安全生产工作负责。</li>
+                <li><i class="fas fa-angle-right"></i> 参与拟订安全生产规章制度、安全操作规程，并督促落实。</li>
+                <li><i class="fas fa-angle-right"></i> 根据项目实际情况，编制年度安全生产工作计划，严格落实相关工作。</li>
+                <li><i class="fas fa-angle-right"></i> 落实项目安全生产教育和培训，如实记录安全生产教育和培训情况，建立安全教育培训档案。</li>
+                <li><i class="fas fa-angle-right"></i> 落实安全生产风险分级管控与隐患排查双重预防机制，参与项目安全风险辨识，根据安全风险类别和等级建立项目安全风险数据库、重大风险数据库，绘制项目“红橙黄蓝”四色安全风险空间分布图。</li>
+                <li><i class="fas fa-angle-right"></i> 负责对施工现场安全监督，督促落实安全风险控制措施，及时制止和纠正违章指挥、违章作业、违反劳动纪律的行为。</li>
+                <li><i class="fas fa-angle-right"></i> 检查（每日巡查）施工现场安全生产状况，排查事故隐患或危险因素，监督落实事故隐患治理措施，做好相关记录。</li>
+                <li><i class="fas fa-angle-right"></i> 落实有关安全生产工作部署，执行有关决定。</li>
+                <li><i class="fas fa-angle-right"></i> 督促落实安全技术交底。</li>
+                <li><i class="fas fa-angle-right"></i> 参加项目消防安全检查，消除火灾隐患，开展消防培训、演练，如实记录消防检查、培训等情况。</li>
+                <li><i class="fas fa-angle-right"></i> 拟订项目部应急预案和现场处置方案，参与项目应急救援演练，如实记录应急演练情况。</li>
+                <li><i class="fas fa-angle-right"></i> 按要求及时收集、统计、报告安全生产相关信息、资料。</li>
+                <li><i class="fas fa-angle-right"></i> 及时、如实向项目主要负责人、安全负责人汇报施工现场安全生产情况（含突发事故、事件情况），参与事故救援，依法配合事故调查处理。</li>
+            </ul>
+        </div>
+    </div>​
+
+    <!-- 联系方式卡片（按用户要求） -->
+    <div class="contact-card">
+        <i class="fas fa-phone-alt" style="font-size: 2.4rem; background: #1b8170; color: white; padding: 18px; border-radius: 70px; margin-bottom: 20px;"></i>
+        <p style="font-size: 1.8rem; font-weight: 600; margin-bottom: 15px;">📩 简历投递联系</p>
+        <p><i class="fas fa-user"></i> 杨老师</p>
+        <p><i class="fas fa-phone"></i> 电话：13684217729</p>
+        <p><i class="fas fa-envelope"></i> 邮箱：1270442634@qq.com</p>
+        <p style="margin-top: 25px; font-size: 1.1rem; background: #ffffffd9; color: #12453b; padding: 12px 28px; border-radius: 50px; display: inline-block; border:1px solid #6eb9a8;">
+            ⚖️ 最终解释权归四川公路桥梁建设集团有限公司金西高速项目TJ9项目经理部所有
+        </p>
+    </div>
+
+    <!-- 招聘方式补充说明 -->
+    <div style="background: #e0f4ec; border-radius: 60px; padding: 36px 36px; margin: 50px 0;">
+        <div style="display: flex; gap: 28px; flex-wrap: wrap; align-items: center;">
+            <div><span class="pill-icon"><i class="fas fa-users"></i></span></div>
+            <div><h3 style="color: #1f6a5c;">面向社会公开招聘 · 择优录取</h3></div>
+        </div>
+        <p style="margin-top: 20px; font-size: 1.1rem;"><i class="fas fa-asterisk" style="color: #1e8f7a; font-size: 1rem;"></i> 所有岗位均须符合基本条件，证书须国家认可。不得有亲属关系等回避情形。</p>
+        <p><i class="fas fa-asterisk" style="color: #1e8f7a;"></i> 专职安全员长期招聘，欢迎隧道/桥梁现场经验丰富者。</p>
+    </div>
+</div>
+
+<footer class="footer-note">
+    <div style="max-width: 800px; margin: 0 auto;">
+        <i class="fas fa-mountain-sun" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.9;"></i>
+        <p style="font-size: 1.3rem;">四川公路桥梁建设集团有限公司 · 金西高速项目TJ9标段项目经理部</p>
+        <p style="color: #bce6db;">四川省凉山彝族自治州越西县大瑞镇  |  海拔1500米  |  气候宜人  |  工期6年</p>
+        <p style="margin-top: 35px;">📬 项目地址：凉山越西 · 欢迎咨询</p>
+        <p style="font-size: 0.95rem; opacity: 0.8; margin-top: 30px;">© 2026 社会招聘信息 · 本页面为项目宣传</p>
+    </div>
+</footer>
+
+<div style="height: 30px;"></div>
+</body>
+</html>
+```
